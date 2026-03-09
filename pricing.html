@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans for Law Firms - LexAI</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 180px 0 80px;
+            background: linear-gradient(135deg, rgba(3, 7, 18, 1) 0%, rgba(17, 24, 39, 0.5) 100%);
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 50px 40px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(197, 168, 128, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .pricing-card.popular {
+            background: linear-gradient(180deg, var(--secondary-bg) 0%, rgba(197, 168, 128, 0.05) 100%);
+            border-color: var(--gold);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: var(--primary-bg);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .plan-name {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .plan-price {
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+        }
+
+        .plan-price span {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .plan-desc {
+            color: var(--gold);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            font-style: italic;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 30px;
+        }
+
+        .plan-features {
+            text-align: left;
+            margin-bottom: 40px;
+            flex-grow: 1;
+        }
+
+        .plan-features li {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .plan-features li i {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        /* Mobile */
+        @media (max-width: 992px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 60px auto 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-scale-balanced"></i> Lex<span>AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="research.html">Research Assistant</a></li>
+                <li><a href="drafting.html">Drafting Tool</a></li>
+                <li><a href="compliance.html">Compliance Analysis</a></li>
+                <li><a href="pricing.html"
+                        style="color:var(--text-main); border-bottom:1px solid var(--gold);">Pricing</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Pricing Plans for <span>Law Firms</span></h1>
+            <p class="section-subtitle">Flexible pricing tailored for solo practitioners in India, mid-sized dispute
+                resolution practices, and large full-service corporate law firms.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="pricing-grid">
+
+                <!-- Starter Plan -->
+                <div class="pricing-card">
+                    <h3 class="plan-name">Starter Plan</h3>
+                    <div class="plan-price">₹2,999<span>/mo</span></div>
+                    <p class="plan-desc">For solo lawyers and small chambers.</p>
+
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> Unlimited AI Legal Research</li>
+                        <li><i class="fa-solid fa-check"></i> 5 Document Drafts / month</li>
+                        <li><i class="fa-solid fa-check"></i> Basic Compliance Analysis</li>
+                        <li><i class="fa-solid fa-check"></i> Email Support</li>
+                    </ul>
+
+                    <button class="btn btn-secondary" style="width: 100%;">Get Started</button>
+                </div>
+
+                <!-- Professional Plan -->
+                <div class="pricing-card popular">
+                    <div class="pricing-badge">Most Popular</div>
+                    <h3 class="plan-name">Professional Plan</h3>
+                    <div class="plan-price">₹8,999<span>/mo</span></div>
+                    <p class="plan-desc">For growing firms answering daily litigation.</p>
+
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> Unlimited Full-Text Research</li>
+                        <li><i class="fa-solid fa-check"></i> 20 Document Drafts / month</li>
+                        <li><i class="fa-solid fa-check"></i> Deep Regulatory Analysis</li>
+                        <li><i class="fa-solid fa-check"></i> Landmark Case Law Insights</li>
+                        <li><i class="fa-solid fa-check"></i> Priority Email Support</li>
+                    </ul>
+
+                    <button class="btn btn-primary" style="width: 100%;">Choose Professional</button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card">
+                    <h3 class="plan-name">Enterprise Plan</h3>
+                    <div class="plan-price">Custom</div>
+                    <p class="plan-desc">For massive corporate & multi-tier firms.</p>
+
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> Unlimited Document Drafting</li>
+                        <li><i class="fa-solid fa-check"></i> Firm-wide Software Integrations</li>
+                        <li><i class="fa-solid fa-check"></i> Custom Private Legal Database</li>
+                        <li><i class="fa-solid fa-check"></i> 24/7 Dedicated Support</li>
+                        <li><i class="fa-solid fa-check"></i> Advanced On-premise Security</li>
+                    </ul>
+
+                    <button class="btn btn-secondary" style="width: 100%;">Contact Sales</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top:none; text-align:center;">
+                <p>&copy; 2026 LexAI Technologies Pvt Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

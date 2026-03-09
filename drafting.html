@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Legal Drafting Assistant - LexAI</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .drafting-layout {
+            display: flex;
+            min-height: calc(100vh - 80px);
+            padding-top: 80px;
+        }
+
+        /* Left Panel - Generator Form */
+        .generator-panel {
+            flex: 0 0 400px;
+            background: var(--secondary-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 40px 30px;
+            overflow-y: auto;
+        }
+
+        .generator-panel h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--primary-bg);
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg fill="%23C5A880" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+            background-repeat: no-repeat;
+            background-position-x: 95%;
+            background-position-y: 50%;
+        }
+
+        /* Right Panel - Output */
+        .output-panel {
+            flex: 1;
+            background: var(--primary-bg);
+            padding: 40px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .document-wrapper {
+            background: #ffffff;
+            color: #1a1a1a;
+            width: 100%;
+            max-width: 850px;
+            padding: 60px 80px;
+            border-radius: 4px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            min-height: 800px;
+            position: relative;
+        }
+
+        .toolbar {
+            width: 100%;
+            max-width: 850px;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            padding: 15px 25px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tool-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .toolbar-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .toolbar-btn:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .toolbar-btn.primary {
+            background: var(--gold);
+            color: var(--primary-bg);
+            border-color: var(--gold);
+        }
+
+        .toolbar-btn.primary:hover {
+            background: var(--gold-light);
+        }
+
+        .doc-header {
+            text-align: center;
+            border-bottom: 2px solid #1a1a1a;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .doc-title {
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .doc-content {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .doc-placeholder {
+            background: rgba(197, 168, 128, 0.2);
+            padding: 2px 4px;
+            border-radius: 2px;
+            color: #b08d57;
+            font-weight: bold;
+        }
+
+        /* Mobile */
+        @media (max-width: 1024px) {
+            .drafting-layout {
+                flex-direction: column;
+            }
+
+            .generator-panel {
+                flex: none;
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .output-panel {
+                padding: 40px 20px;
+            }
+
+            .document-wrapper {
+                padding: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar" style="background: rgba(3, 7, 18, 1); padding: 15px 0;">
+        <div class="container nav-container" style="max-width: 100%;">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-scale-balanced"></i> Lex<span>AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="features.html">Features</a></li>
+                <li><a href="research.html">Research Assistant</a></li>
+                <li><a href="drafting.html"
+                        style="color:var(--text-main); border-bottom:1px solid var(--gold);">Drafting Tool</a></li>
+                <li><a href="compliance.html">Compliance Analysis</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="drafting-layout">
+        <!-- Generator Form -->
+        <div class="generator-panel">
+            <h2><i class="fa-solid fa-pen-nib"></i> Document Settings</h2>
+
+            <div class="form-group">
+                <label>Select Draft Type</label>
+                <select class="form-control">
+                    <option>Legal Notice</option>
+                    <option>Bail Application (CrPC/BNSS)</option>
+                    <option>Employment Contract</option>
+                    <option>Non Disclosure Agreement</option>
+                    <option>Service Agreement</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Client Name</label>
+                <input type="text" class="form-control" value="Mr. Rajesh Sharma" placeholder="e.g. Ramesh Kumar">
+            </div>
+
+            <div class="form-group">
+                <label>Opposing Party</label>
+                <input type="text" class="form-control" value="XYZ Electronics Pvt Ltd" placeholder="e.g. ABC Pvt Ltd">
+            </div>
+
+            <div class="form-group">
+                <label>Jurisdiction / Court Name</label>
+                <input type="text" class="form-control" value="District Consumer Disputes Redressal Forum, Delhi"
+                    placeholder="e.g. Delhi High Court">
+            </div>
+
+            <div class="form-group">
+                <label>Legal Issue / Summary</label>
+                <textarea class="form-control" rows="4"
+                    placeholder="Briefly describe the dispute or specific clauses...">Deficiency of service regarding a defective laptop purchased on 12th Jan 2025. Refusal to honor warranty claims.</textarea>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%;"><i class="fa-solid fa-wand-magic-sparkles"></i>
+                Generate Draft</button>
+        </div>
+
+        <!-- Generated Output -->
+        <div class="output-panel">
+
+            <div class="toolbar">
+                <div class="tool-group">
+                    <button class="toolbar-btn"><i class="fa-solid fa-pen-to-square"></i> Edit Document</button>
+                    <button class="toolbar-btn"><i class="fa-solid fa-copy"></i> Copy Text</button>
+                </div>
+                <div class="tool-group">
+                    <button class="toolbar-btn"><i class="fa-solid fa-file-word"></i> Export Word</button>
+                    <button class="toolbar-btn primary"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+                </div>
+            </div>
+
+            <div class="document-wrapper">
+                <div class="doc-header">
+                    <p style="font-size: 1.2rem; margin-bottom: 5px;"><strong>REGISTERED POST WITH A.D.</strong></p>
+                    <div class="doc-title">LEGAL NOTICE</div>
+                    <p style="text-transform: uppercase;">Under the Provisions of the Consumer Protection Act, 2019</p>
+                </div>
+
+                <div class="doc-content">
+                    <p style="text-align: right; margin-bottom: 20px;"><strong>Date: March 09, 2026</strong></p>
+                    <p>To,</p>
+                    <p><strong><span class="doc-placeholder">[Opposing Party]</span> XYZ Electronics Pvt
+                            Ltd</strong><br>
+                        <span class="doc-placeholder">[Opposing Party Address]</span><br>
+                        Delhi, India
+                    </p>
+
+                    <p style="margin-top: 30px;"><strong>Subject: Legal Notice for Deficiency of Service and Unfair
+                            Trade Practice.</strong></p>
+
+                    <p style="margin-top: 20px;">Sir/Madam,</p>
+
+                    <p>Under the instructions from and on behalf of my client, <strong><span
+                                class="doc-placeholder">[Client Name]</span> Mr. Rajesh Sharma</strong>, resident of
+                        <span class="doc-placeholder">[Client Address]</span>, I do hereby serve upon you the following
+                        legal notice:</p>
+
+                    <ol style="margin-top: 20px; padding-left: 30px;">
+                        <li style="margin-bottom: 15px;">That my client purchased a laptop bearing Model No. <span
+                                class="doc-placeholder">[Model Details]</span> from your retail store situated at Delhi
+                            on 12th Jan 2025 vide Invoice No. <span class="doc-placeholder">[Invoice No.]</span> for a
+                            total consideration of INR <span class="doc-placeholder">[Amount]</span>.</li>
+
+                        <li style="margin-bottom: 15px;">That the said product was sold with a standard warranty of 1
+                            (one) year covering manufacturing defects. However, within a span of 2 months, the said
+                            laptop started suffering from recurrent hardware malfunctions, specifically <span
+                                class="doc-placeholder">[Defect Details]</span>.</li>
+
+                        <li style="margin-bottom: 15px;">That my client approached your authorized service center on
+                            multiple occasions, but your staff unjustly refused to honor the valid warranty claims,
+                            representing a gross deficiency in service as defined under Section 2(11) of the Consumer
+                            Protection Act, 2019.</li>
+                    </ol>
+
+                    <p style="margin-top: 20px;">I therefore call upon you, through this legal notice, to either replace
+                        the defective laptop with a new one of similar configuration or refund the entire purchase
+                        amount along with compensation of INR 50,000/- for mental agony, within a period of 15 days from
+                        the receipt of this notice.</p>
+
+                    <p style="margin-top: 20px;">In the event of your failure to comply with this notice, I have clear
+                        instructions to institute appropriate legal proceedings against you in the <strong><span
+                                class="doc-placeholder">[Jurisdiction Name]</span> District Consumer Disputes Redressal
+                            Forum, Delhi</strong>, at your sole risk as to cost and consequences.</p>
+
+                    <p style="margin-top: 40px;">Yours faithfully,</p>
+                    <p style="margin-top: 40px;"><strong>[Advocate Name]</strong><br>Advocate<br>[Bar Council Enrollment
+                        No.]</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

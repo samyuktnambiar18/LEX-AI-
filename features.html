@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - LexAI Legal Intelligence Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 180px 0 80px;
+            background: linear-gradient(135deg, rgba(3, 7, 18, 1) 0%, rgba(17, 24, 39, 0.5) 100%);
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-block {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 120px;
+        }
+
+        .feature-block.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .feature-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .feature-list {
+            margin-bottom: 30px;
+        }
+
+        .feature-list li {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feature-list li i {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .feature-visual {
+            flex: 1;
+        }
+
+        .mock-card {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .mock-title {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .mock-item {
+            background: var(--primary-bg);
+            padding: 15px 20px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .mock-item:hover {
+            border-color: rgba(197, 168, 128, 0.3);
+        }
+
+        .mock-item i {
+            color: var(--gold);
+            font-size: 1.2em;
+        }
+
+        /* Adjustments for mobile */
+        @media (max-width: 992px) {
+
+            .feature-block,
+            .feature-block.reverse {
+                flex-direction: column;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-scale-balanced"></i> Lex<span>AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html"
+                        style="color:var(--text-main); border-bottom:1px solid var(--gold);">Features</a></li>
+                <li><a href="research.html">Research Assistant</a></li>
+                <li><a href="drafting.html">Drafting Tool</a></li>
+                <li><a href="compliance.html">Compliance Analysis</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-auth">
+                <a href="login.html" class="btn-login">Login</a>
+                <a href="signup.html" class="btn-signup">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Powerful AI Tools for <span>Indian Legal Professionals</span></h1>
+            <p class="section-subtitle" style="margin-bottom:0;">Automate your workflow, eliminate human error, and gain
+                an edge in the courtroom with our proprietary legal models trained on Indian jurisprudence.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+
+            <!-- Feature 1 -->
+            <div class="feature-block">
+                <div class="feature-text">
+                    <h2><i class="fa-solid fa-book-open" style="color:var(--gold); margin-right:10px;"></i> AI Legal
+                        Research</h2>
+                    <p>LexAI analyzes Indian case laws, statutes, and legal precedents from trusted sources such as
+                        Supreme Court judgments, High Court rulings, and Indian Central Acts. Our advanced natural
+                        language processing isolates the core <em>ratio decidendi</em> of complex rulings in seconds.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check-circle"></i> Search Indian case laws instantly in natural
+                            language</li>
+                        <li><i class="fa-solid fa-check-circle"></i> AI-generated summaries of complex judgments</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Extract key legal principles implicitly</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Find related and overriding precedents effortlessly
+                        </li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <div class="mock-card">
+                        <div class="mock-title"><i class="fa-solid fa-magnifying-glass"></i> Example Case Precedents
+                            Found</div>
+                        <div class="mock-item">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <span><strong>Justice K.S. Puttaswamy v. Union of India (2017)</strong><br><small
+                                    style="color:var(--text-muted);">9 Judges Bench • Right to Privacy</small></span>
+                        </div>
+                        <div class="mock-item">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <span><strong>Kesavananda Bharati v. State of Kerala (1973)</strong><br><small
+                                    style="color:var(--text-muted);">13 Judges Bench • Basic Structure
+                                    Doctrine</small></span>
+                        </div>
+                        <div class="mock-item">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <span><strong>Maneka Gandhi v. Union of India (1978)</strong><br><small
+                                    style="color:var(--text-muted);">7 Judges Bench • Article 21
+                                    interpretation</small></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-block reverse">
+                <div class="feature-text">
+                    <h2><i class="fa-solid fa-file-signature" style="color:var(--gold); margin-right:10px;"></i> AI
+                        Legal Drafting</h2>
+                    <p>Generate precise, formatted legal drafts used by Indian dispute resolution teams, corporate
+                        counsel, and law firms. From straightforward legal notices to complex joint-venture agreements,
+                        our drafting AI implements standard Indian formatting and jurisdiction-specific clauses
+                        automatically.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check-circle"></i> Generate Consumer Complaint Drafts</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Prepare Criminal Bail Applications under CrPC/BNSS
+                        </li>
+                        <li><i class="fa-solid fa-check-circle"></i> Structure bullet-proof Employment Contracts</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Instant NDAs and Service Level Agreements</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <div class="mock-card">
+                        <div class="mock-title"><i class="fa-solid fa-folder-open"></i> Generated Templates</div>
+                        <div class="mock-item">
+                            <i class="fa-solid fa-pen-nib"></i>
+                            <span><strong>Legal Notice under Section 138 NI Act</strong><br><small
+                                    style="color:var(--text-muted);">Drafting timeline: 12 seconds</small></span>
+                        </div>
+                        <div class="mock-item">
+                            <i class="fa-solid fa-pen-nib"></i>
+                            <span><strong>Anticipatory Bail Application</strong><br><small
+                                    style="color:var(--text-muted);">Drafting timeline: 18 seconds</small></span>
+                        </div>
+                        <div class="mock-item">
+                            <i class="fa-solid fa-pen-nib"></i>
+                            <span><strong>Commercial Real Estate Lease</strong><br><small
+                                    style="color:var(--text-muted);">Drafting timeline: 45 seconds</small></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-block">
+                <div class="feature-text">
+                    <h2><i class="fa-solid fa-shield-halved" style="color:var(--gold); margin-right:10px;"></i>
+                        Regulatory Compliance</h2>
+                    <p>Automatically analyze contracts, corporate structures, and internal frameworks to highlight
+                        compliance risks under complex Indian law boundaries. Eliminate blind spots before an audit
+                        occurs.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check-circle"></i> Scan for compliance under the Companies Act 2013
+                        </li>
+                        <li><i class="fa-solid fa-check-circle"></i> Information Technology Act 2000 checks</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Match policies against SEBI Regulations</li>
+                        <li><i class="fa-solid fa-check-circle"></i> RBI Guidelines & Master Circular validation</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <div class="mock-card">
+                        <div class="mock-title"><i class="fa-solid fa-triangle-exclamation"></i> Example Compliance
+                            Alert</div>
+                        <div
+                            style="background:rgba(220, 38, 38, 0.1); border-left:3px solid #dc2626; padding:20px; border-radius:4px; margin-top:20px;">
+                            <h4
+                                style="color:#f87171; margin-bottom:10px; font-family:var(--font-body); font-size:1rem;">
+                                Potential IT Act Violation Detected</h4>
+                            <p style="font-size:0.95rem; color:var(--text-main);">"Your current service agreement draft
+                                may violate <strong>Section 43A of the Information Technology Act 2000</strong>
+                                regarding the implementation of reasonable security practices and procedures for
+                                sensitive personal data."</p>
+                            <a href="#"
+                                style="color:var(--gold); font-size:0.85rem; display:inline-block; margin-top:10px;"><i
+                                    class="fa-solid fa-wand-magic-sparkles"></i> Auto-insert compliance clause</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top:none; text-align:center;">
+                <p>&copy; 2026 LexAI Technologies Pvt Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

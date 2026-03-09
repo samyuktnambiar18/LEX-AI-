@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regulatory Compliance AI - LexAI</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 180px 0 80px;
+            background: linear-gradient(135deg, rgba(3, 7, 18, 1) 0%, rgba(17, 24, 39, 0.5) 100%);
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .compliance-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .upload-section {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 40px;
+        }
+
+        .upload-box {
+            border: 2px dashed rgba(197, 168, 128, 0.4);
+            border-radius: var(--radius-md);
+            padding: 60px 40px;
+            text-align: center;
+            background: rgba(3, 7, 18, 0.4);
+            transition: var(--transition);
+            cursor: pointer;
+            margin-bottom: 30px;
+        }
+
+        .upload-box:hover {
+            border-color: var(--gold);
+            background: rgba(197, 168, 128, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .textarea-box {
+            width: 100%;
+            height: 200px;
+            background: var(--primary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            resize: none;
+            margin-bottom: 20px;
+        }
+
+        .textarea-box:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+
+        /* Results Section */
+        .results-section {
+            background: var(--primary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 8px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 40px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(197, 168, 128, 0.2);
+        }
+
+        .score-circle span {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1;
+        }
+
+        .score-circle p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .risk-card {
+            background: rgba(220, 38, 38, 0.05);
+            border-left: 3px solid #dc2626;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .risk-card h4 {
+            color: #f87171;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            font-family: var(--font-body);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .risk-card p {
+            color: #d1d5db;
+            font-size: 0.95rem;
+        }
+
+        .recommendation-card {
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 3px solid #10b981;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .recommendation-card h4 {
+            color: #34d399;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            font-family: var(--font-body);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (max-width: 992px) {
+            .compliance-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-scale-balanced"></i> Lex<span>AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="research.html">Research Assistant</a></li>
+                <li><a href="drafting.html">Drafting Tool</a></li>
+                <li><a href="compliance.html"
+                        style="color:var(--text-main); border-bottom:1px solid var(--gold);">Compliance Analysis</a>
+                </li>
+                <li><a href="pricing.html">Pricing</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Regulatory Compliance <span>AI</span></h1>
+            <p class="section-subtitle">Instantly analyze contracts and corporate documents for compliance risks under
+                the Companies Act, SEBI regulations, and Indian IT laws.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="compliance-container">
+
+                <!-- Input Side -->
+                <div class="upload-section">
+                    <h3 style="margin-bottom: 20px; font-size: 1.5rem;"><i class="fa-solid fa-cloud-arrow-up"
+                            style="color:var(--gold); margin-right:10px;"></i> Document Input</h3>
+
+                    <div class="upload-box">
+                        <i class="fa-solid fa-file-pdf upload-icon"></i>
+                        <h4 style="font-family: var(--font-body); font-size: 1.1rem; margin-bottom: 10px;">Drag & Drop
+                            Document</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Supports PDF, DOCX, and TXT files
+                            containing corporate agreements, policies, or contracts.</p>
+                        <button class="btn btn-secondary"
+                            style="margin-top: 20px; font-size: 0.85rem; padding: 10px 20px;">Browse Files</button>
+                    </div>
+
+                    <div style="text-align: center; margin-bottom: 20px; color: var(--text-muted);">OR</div>
+
+                    <textarea class="textarea-box"
+                        placeholder="Paste contract text here for instant analysis..."></textarea>
+
+                    <button class="btn btn-primary" style="width: 100%;"><i class="fa-solid fa-microchip"></i> Run
+                        Compliance Scan</button>
+                </div>
+
+                <!-- Output Side -->
+                <div class="results-section">
+                    <h3 style="margin-bottom: 30px; font-size: 1.5rem; text-align: center;">Analysis Results</h3>
+
+                    <div class="score-circle">
+                        <span>82<small style="font-size:1.2rem;">%</small></span>
+                        <p>Score</p>
+                    </div>
+
+                    <h3
+                        style="font-size: 1.3rem; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                        Potential Risks Found</h3>
+
+                    <div class="risk-card">
+                        <h4><i class="fa-solid fa-triangle-exclamation"></i> Information Technology Act 2000</h4>
+                        <p><strong>Section 43A:</strong> Missing robust data protection clauses regarding the handling
+                            of sensitive personal data or information (SPDI) gathered from Indian customers.</p>
+                    </div>
+
+                    <div class="risk-card">
+                        <h4><i class="fa-solid fa-triangle-exclamation"></i> Companies Act 2013</h4>
+                        <p><strong>Section 166:</strong> The drafted director indemnification clause may be interpreted
+                            as overly broad, conflicting with the statutory duties of a director.</p>
+                    </div>
+
+                    <h3
+                        style="font-size: 1.3rem; margin-bottom: 20px; margin-top: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                        AI Recommendations</h3>
+
+                    <div class="recommendation-card">
+                        <h4><i class="fa-solid fa-check-circle"></i> Add Data Privacy & Processing Clause</h4>
+                        <p>Incorporate the SPDI Rules 2011 standard clause dictating consent, purpose limitation, and
+                            reasonable security practices to comply with Indian IT regulations.</p>
+                    </div>
+
+                    <div class="recommendation-card">
+                        <h4><i class="fa-solid fa-check-circle"></i> Update Dispute Resolution Jurisdiction</h4>
+                        <p>Change "Exclusive jurisdiction of courts in Delaware" to an appropriate Indian jurisdiction
+                            (e.g., "Courts of New Delhi") or specify arbitration under the Arbitration and Conciliation
+                            Act, 1996.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top:none; text-align:center;">
+                <p>&copy; 2026 LexAI Technologies Pvt Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
